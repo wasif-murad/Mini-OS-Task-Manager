@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESP32 MiniOS</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">M</span>
+        <div>
+          <b>MiniOS</b>
+          <small>ESP32 Operating Environment</small>
+        </div>
+      </div>
+
+      <div class="nav-label">WORKSPACE</div>
+
+      <button class="nav-item active" data-view="processes">
+        <span>▤</span> Processes
+      </button>
+      <button class="nav-item" data-view="calculator">
+        <span>▦</span> Calculator
+      </button>
+      <button class="nav-item" data-view="files">
+        <span>▱</span> File Manager
+      </button>
+
+      <div class="sidebar-footer">
+        <span class="status-dot"></span> ESP32 connected
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">ESP32 MINI OPERATING SYSTEM</div>
+          <h1 id="page-title">Processes</h1>
+        </div>
+        <div class="top-right">
+          <span class="live-pill"><i></i> LIVE</span>
+          <span id="device-label">ESP32 MiniOS</span>
+        </div>
+      </header>
+
+      <!-- PROCESSES VIEW -->
+      <section id="view-processes" class="view active-view">
+
+        <section class="summary-grid">
+          <article class="summary-card">
+            <span class="card-label">REGISTERED PROCESSES</span>
+            <strong id="process-count">—</strong>
+            <small>MiniOS applications</small>
+          </article>
+
+          <article class="summary-card">
+            <span class="card-label">FREE HEAP</span>
+            <strong id="free-heap">—</strong>
+            <small>Available memory</small>
+          </article>
+
+          <article class="summary-card">
+            <span class="card-label">UPTIME</span>
+            <strong id="uptime">—</strong>
+            <small>Since last boot</small>
+          </article>
+
+          <article class="summary-card">
+            <span class="card-label">OVERALL CPU</span>
+            <strong id="cpu-usage">—</strong>
+            <small>Combined processor utilization</small>
+          </article>
+        </section>
+
+        <!-- CPU PERFORMANCE MONITOR -->
+        <section class="cpu-monitor">
+
+          <div class="cpu-monitor-header">
+            <div>
+              <h2>CPU Performance Monitor</h2>
+              <p>Live processor performance · Last 60 seconds</p>
+            </div>
+            <span class="cpu-live"><i></i> LIVE</span>
+          </div>
+
+          <!-- PER-CORE AND OVERALL CPU STATISTICS -->
+          <div class="cpu-stats">
+
+            <div class="cpu-stat core-stat">
+              <small>CPU CORE 0</small>
+              <strong id="cpu-core-0">—</strong>
+              <span>Core utilization</span>
+            </div>
+
+            <div class="cpu-stat core-stat">
+              <small>CPU CORE 1</small>
+              <strong id="cpu-core-1">—</strong>
+              <span>Core utilization</span>
+            </div>
+
+            <div class="cpu-stat">
+              <small>CURRENT</small>
+              <strong id="cpu-current">—</strong>
+              <span>Overall CPU</span>
+            </div>
+
+            <div class="cpu-stat">
+              <small>AVERAGE</small>
+              <strong id="cpu-average">—</strong>
+              <span>Last 60 samples</span>
+            </div>
+
+            <div class="cpu-stat">
+              <small>PEAK</small>
+              <strong id="cpu-peak">—</strong>
+              <span>Last 60 samples</span>
+            </div>
+
+          </div>
+
+          <!-- HIGH CPU WARNING -->
+          <div id="cpu-warning" class="cpu-warning" role="status">
+            High CPU utilization detected.
+          </div>
+
+          <!-- CPU HISTORY GRAPH -->
+          <div class="cpu-chart">
+
+            <div class="cpu-axis">
+              <span>100%</span>
+              <span>75%</span>
+              <span>50%</span>
+              <span>25%</span>
+              <span>0%</span>
+            </div>
+
+            <svg id="cpu-chart" viewBox="0 0 600 200" preserveAspectRatio="none" role="img"
+              aria-label="Overall and per-core CPU utilization history">
+
+              <defs>
+                <linearGradient id="cpu-gradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#62d6a2" stop-opacity=".28" />
+                  <stop offset="100%" stop-color="#62d6a2" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+
+              <g class="cpu-grid-lines">
+                <line x1="0" y1="5" x2="600" y2="5" />
+                <line x1="0" y1="52.5" x2="600" y2="52.5" />
+                <line x1="0" y1="100" x2="600" y2="100" />
+                <line x1="0" y1="147.5" x2="600" y2="147.5" />
+                <line x1="0" y1="195" x2="600" y2="195" />
+              </g>
+
+              <path id="cpu-area" class="cpu-area" d="" />
+
+              <!-- OVERALL CPU -->
+              <polyline id="cpu-line" class="cpu-line" points="" />
+
+              <!-- CORE 0 CPU -->
+              <polyline id="cpu-core-0-line" class="cpu-core-line cpu-core-0-line" points="" />
+
+              <!-- CORE 1 CPU -->
+              <polyline id="cpu-core-1-line" class="cpu-core-line cpu-core-1-line" points="" />
+
+            </svg>
+          </div>
+
+          <!-- GRAPH LEGEND -->
+          <div class="cpu-legend">
+            <span><i class="legend-overall"></i> Overall CPU</span>
+            <span><i class="legend-core-0"></i> Core 0</span>
+            <span><i class="legend-core-1"></i> Core 1</span>
+          </div>
+
+          <div class="cpu-chart-footer">
+            <span>60 seconds ago</span>
+            <span>Now</span>
+          </div>
+
+        </section>
+
+        <!-- PROCESS TABLE -->
+        <section class="toolbar">
+          <div>
+            <h2>Registered processes</h2>
+            <p>MiniOS application tasks managed by FreeRTOS</p>
+          </div>
+
+          <div class="tools">
+            <input id="search" type="search" placeholder="Search processes…">
+            <button id="refresh" class="secondary">↻ Refresh</button>
+          </div>
+        </section>
+
+        <section class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Status</th>
+                <th>CPU</th>
+                <th>Stack headroom</th>
+                <th>Priority</th>
+                <th>Task ID</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="process-rows">
+              <tr>
+                <td colspan="7" class="empty">
+                  Connecting to ESP32…
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="table-foot">
+            <span id="last-updated">Waiting for device…</span>
+            <span>CPU percentage: live runtime statistics</span>
+          </div>
+        </section>
+
+        <section class="notice">
+          <b>About this build</b>
+          <span>
+            Stack headroom is not total process memory.
+            Running represents the MiniOS app state; a task may
+            briefly sleep inside FreeRTOS.
+          </span>
+        </section>
+      </section>
+
+      <!-- CALCULATOR VIEW -->
+      <section id="view-calculator" class="view">
+
+        <div class="app-heading">
+          <div>
+            <h2>Calculator</h2>
+            <p>Basic arithmetic calculator</p>
+          </div>
+          <span class="app-chip">UTILITY APP</span>
+        </div>
+
+        <div class="calculator-card">
+
+          <div class="calc-display">
+            <div class="calc-label">MINIOS CALCULATOR</div>
+            <div id="calc-expression" class="calc-expression"></div>
+            <output id="calc-display" aria-live="polite">0</output>
+          </div>
+
+          <div class="calc-grid">
+            <button class="calc-key function" data-key="clear">AC</button>
+            <button class="calc-key function" data-key="backspace">⌫</button>
+            <button class="calc-key function" data-key="percent">%</button>
+            <button class="calc-key operator" data-key="divide">÷</button>
+
+            <button class="calc-key" data-number="7">7</button>
+            <button class="calc-key" data-number="8">8</button>
+            <button class="calc-key" data-number="9">9</button>
+            <button class="calc-key operator" data-key="multiply">×</button>
+
+            <button class="calc-key" data-number="4">4</button>
+            <button class="calc-key" data-number="5">5</button>
+            <button class="calc-key" data-number="6">6</button>
+            <button class="calc-key operator" data-key="subtract">−</button>
+
+            <button class="calc-key" data-number="1">1</button>
+            <button class="calc-key" data-number="2">2</button>
+            <button class="calc-key" data-number="3">3</button>
+            <button class="calc-key operator" data-key="add">+</button>
+
+            <button class="calc-key function" data-key="sign">±</button>
+            <button class="calc-key zero" data-number="0">0</button>
+            <button class="calc-key" data-key="decimal">.</button>
+            <button class="calc-key equals" data-key="equals">=</button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- FILE MANAGER VIEW -->
+      <section id="view-files" class="view">
+
+        <div class="app-heading">
+          <div>
+            <h2>File Manager</h2>
+            <p>Manage text files stored in ESP32 flash memory</p>
+          </div>
+          <span class="app-chip">SPIFFS STORAGE</span>
+        </div>
+
+        <div class="storage-summary">
+          <span>FLASH FILE STORAGE</span>
+          <strong id="file-count">0 files</strong>
+          <small>Maximum 8 KB per text file</small>
+        </div>
+
+        <div class="file-workspace">
+
+          <aside class="file-sidebar">
+
+            <div class="file-sidebar-head">
+              <b>My files</b>
+              <button id="refresh-files" class="icon-button" title="Refresh files">↻</button>
+            </div>
+
+            <div class="new-file-row">
+              <input id="new-file-name" placeholder="filename.txt" maxlength="31">
+              <button id="create-file" class="primary">New</button>
+            </div>
+
+            <div id="file-list" class="file-list">
+              <div class="file-empty">Loading files…</div>
+            </div>
+
+          </aside>
+
+          <section class="file-editor">
+
+            <div class="editor-toolbar">
+              <div>
+                <strong id="editor-title">No file selected</strong>
+                <small id="editor-status">
+                  Create or select a file to begin
+                </small>
+              </div>
+
+              <div class="editor-actions">
+                <button id="delete-file" class="danger-button" disabled>
+                  Delete
+                </button>
+
+                <button id="save-file" class="primary" disabled>
+                  Save
+                </button>
+              </div>
+            </div>
+
+            <textarea id="file-content" spellcheck="false" placeholder="Select a file or create a new one…"
+              disabled></textarea>
+
+            <div class="editor-foot">
+              <span id="editor-size">0 characters</span>
+              <span>Saved on ESP32 flash</span>
+            </div>
+
+          </section>
+        </div>
+
+        <section class="notice">
+          <b>Storage note</b>
+          <span>
+            Files are stored in the ESP32 SPIFFS partition and persist
+            after reboot. This version supports files in one flat
+            directory; real folders are not supported by SPIFFS.
+          </span>
+        </section>
+
+      </section>
+
+      <div id="toast" class="toast" role="status"></div>
+
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+
+</html>
